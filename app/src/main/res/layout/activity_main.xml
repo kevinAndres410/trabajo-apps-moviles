@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- Top Bar al estilo Bottom Nav -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:weightSum="3"
+        android:background="#FFFFFF"
+        android:elevation="4dp">
+
+        <!-- Logo (puede ser ImageView si no lo quieres clickable) -->
+        <ImageButton
+            android:id="@+id/btn_logo"
+            android:layout_width="284dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Instagram Logo"
+            android:scaleType="centerInside"
+            android:src="@drawable/logo1" />
+
+        <!-- Corazón / Activity -->
+
+        <!-- Chats con badge -->
+        <ImageButton
+            android:id="@+id/btn_like"
+            android:layout_width="3dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Activity"
+            android:scaleType="centerInside"
+            android:src="@drawable/cora" />
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <ImageButton
+                android:id="@+id/btn_chat"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Chats"
+                android:scaleType="centerInside"
+                android:src="@drawable/mensajes" />
+
+            <TextView
+                android:id="@+id/tv_chat_badge"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="top|end"
+                android:translationX="4dp"
+                android:translationY="-4dp"
+
+                android:text="4"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp"
+                android:gravity="center" />
+        </FrameLayout>
+    </LinearLayout>
+
+
+    <!-- 2) Historias: tu historia + 4 más -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:scrollbars="none"
+        android:paddingVertical="8dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <!-- Historia: Tu historia -->
+            <FrameLayout
+                android:layout_width="100dp"
+                android:layout_height="match_parent">
+
+                <!-- Contenedor original -->
+                <LinearLayout
+                    android:id="@+id/story_self"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:clickable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless">
+
+                    <ImageView
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:src="@drawable/perfil1"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="Tu historia" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tu historia"
+                        android:textSize="12sp" />
+                </LinearLayout>
+          <!-- Botón superpuesto en la esquina inferior derecha -->
+                <ImageButton
+                    android:id="@+id/btn_add_story"
+                    android:layout_width="68dp"
+                    android:layout_height="58dp"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="20dp"
+                    android:background="@android:color/transparent"></ImageButton>
+
+            </FrameLayout>
+
+            <!-- Historia 1 -->
+            <FrameLayout
+                android:layout_width="100dp"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:id="@+id/story_1"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:clickable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless">
+
+                    <ImageView
+                        android:layout_width="80dp"
+                        android:layout_height="64dp"
+                        android:src="@drawable/cris"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="Historia 1" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cristiano"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btn_view_story1"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="30dp"
+                    android:background="@null"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Ver historia 1" />
+            </FrameLayout>
+
+            <!-- Historia 2 -->
+            <FrameLayout
+                android:layout_width="100dp"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:id="@+id/story_2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:clickable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless">
+
+                    <ImageView
+                        android:layout_width="80dp"
+                        android:layout_height="64dp"
+                        android:background="@drawable/ney"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="Historia 2" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="NeymarJr"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btn_view_story2"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="30dp"
+
+                    android:background="@null"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Ver historia 2" />
+            </FrameLayout>
+
+
+            <!-- Historia 3 -->
+            <FrameLayout
+                android:layout_width="100dp"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:id="@+id/story_3"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:clickable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless">
+
+                    <ImageView
+                        android:layout_width="80dp"
+                        android:layout_height="64dp"
+                        android:src="@drawable/bar"
+                        android:background="@drawable/bar"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="Historia 3" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="FcBarcelona"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btn_view_story3"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="30dp"
+                    android:background="@null"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Ver historia 3" />
+            </FrameLayout>
+
+
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- 3) Publicación completa -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Cabecera usuario: avatar | nombre | más -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <ImageView
+                android:id="@+id/iv_profile_header"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:contentDescription="Perfil"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerCrop"
+                android:src="@drawable/mes" />
+
+            <TextView
+
+                android:layout_width="12dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:text="LeoMessi"
+                android:textColor="#000000"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btn_more"
+                android:layout_width="220dp"
+                android:layout_height="12dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Más opciones"
+                android:text="     ⋮" />
+            <TextView
+                android:id="@+id/tv_username_header"
+                android:layout_width="1dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:text="    ︙"
+                android:textColor="#000000"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/iv_post_image"
+            android:layout_width="match_parent"
+            android:layout_height="433dp"
+            android:clickable="true"
+            android:contentDescription="Imagen de la publicación"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:scaleType="centerCrop"
+            android:src="@drawable/messie2" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:background="#FFFFFF"
+        android:weightSum="5"
+        android:elevation="4dp">
+
+        <ImageButton
+            android:id="@+id/nav_home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:src="@drawable/ic_home_black_24dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Inicio"
+            android:scaleType="centerInside" />
+
+        <ImageButton
+            android:id="@+id/nav_search"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Buscar"
+            android:scaleType="centerInside"
+            android:src="@drawable/video2222" />
+
+        <ImageButton
+            android:id="@+id/nav_video"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.0"
+            android:src="@drawable/mas222"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Reels"
+            android:scaleType="centerInside" />
+
+        <ImageButton
+            android:id="@+id/nav_shop"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:src="@drawable/lupa222"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Explorar"
+            android:scaleType="centerInside" />
+
+        <ImageButton
+            android:id="@+id/nav_profile"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:src="@drawable/perfil1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Perfil"
+            android:scaleType="centerInside" />
+
+    </LinearLayout>
+
+
+</LinearLayout>
